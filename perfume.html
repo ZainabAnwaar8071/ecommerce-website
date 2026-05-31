@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Highlighter Details</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="shortcut icon"
+      href="./assets/images/logo/favicon.ico"
+      type="image/x-icon"
+    />
+    <!--
+    - google font link
+  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      .product-details {
+        display: flex;
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .product-image {
+        flex: 1;
+        max-width: 400px;
+      }
+
+      .product-image img {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+
+      .product-info {
+        flex: 2;
+      }
+
+      .product-title {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .product-category {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 15px;
+      }
+
+      .product-price {
+        font-size: 22px;
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .product-old-price {
+        font-size: 16px;
+        color: #999;
+        text-decoration: line-through;
+        margin-bottom: 20px;
+      }
+
+      .description {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #444;
+        margin-bottom: 20px;
+      }
+
+      .add-to-cart {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: hsl(353, 100%, 78%);
+        color: white;
+        font-size: 16px;
+        text-align: center;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .add-to-cart:hover {
+        background-color: hsl(353, 100%, 78%);
+      }
+
+      .cart-message {
+        margin-top: 20px;
+        color: hsl(353, 100%, 78%);
+        font-size: 16px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-top">
+        <div class="container">
+          <ul class="header-social-container">
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-facebook"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-twitter"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-instagram"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-linkedin"></ion-icon>
+              </a>
+            </li>
+          </ul>
+
+          <div class="header-alert-news">
+            <p>
+              <b>Free Shipping</b>
+              This Week Order Over - $55
+            </p>
+          </div>
+
+          <div class="header-top-actions">
+            <select name="currency">
+              <option value="usd">USD &dollar;</option>
+              <option value="eur">EUR &euro;</option>
+            </select>
+
+            <select name="language">
+              <option value="en-US">English</option>
+              <option value="es-ES">Espa&ntilde;ol</option>
+              <option value="fr">Fran&ccedil;ais</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-main">
+        <div class="container">
+          <a href="#" class="header-logo">
+            <img src="images/logo.jpeg" alt=" logo" width="120" height="50" />
+          </a>
+
+          <div class="header-search-container">
+            <input
+              type="search"
+              name="search"
+              class="search-field"
+              placeholder="Enter your product name..."
+            />
+
+            <button class="search-btn">
+              <ion-icon name="search-outline"></ion-icon>
+            </button>
+          </div>
+
+          <div class="header-user-actions">
+            <button class="action-btn">
+              <ion-icon name="person-outline"></ion-icon>
+            </button>
+
+            <button class="action-btn">
+              <ion-icon name="heart-outline"></ion-icon>
+              <span class="count">0</span>
+            </button>
+
+            <button class="action-btn">
+              <ion-icon name="bag-handle-outline"></ion-icon>
+              <span class="count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="desktop-navigation-menu">
+        <div class="container">
+          <ul class="desktop-menu-category-list">
+            <li class="menu-category">
+              <a href="#" class="menu-title">Home</a>
+            </li>
+
+            <li class="menu-category">
+              <a href="#" class="menu-title">Categories</a>
+
+              <div class="dropdown-panel">
+                <ul class="dropdown-panel-list">
+                  <li class="menu-title">
+                    <a href="#">Skincare</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Tinted Sunscreen</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Milk Toner</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Vitamin C serum</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Lip mask</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Pore Erasing Serum</a>
+                  </li>
+                  <li class="panel-list-item">
+                    <a href="#">Retinol</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">
+                      <img
+                        src="images/serum.jpeg"
+                        alt="serum"
+                        width="250"
+                        height="119"
+                      />
+                    </a>
+                  </li>
+                </ul>
+
+                <ul class="dropdown-panel-list">
+                  <li class="menu-title">
+                    <a href="#">Lip's</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Lip Gloss</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Lipsticks</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Lip Pencils</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Lip Balm</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Lip Oil</a>
+                  </li>
+                  <li class="panel-list-item">
+                    <a href="#">Lip Scrub</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">
+                      <img
+                        src="images/lip.jpeg"
+                        alt="lip items"
+                        width="250"
+                        height="100"
+                      />
+                    </a>
+                  </li>
+                </ul>
+
+                <ul class="dropdown-panel-list">
+                  <li class="menu-title">
+                    <a href="#">Eye Makeup</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Eye Shadow</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Mascara</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Eye Liner</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Under Eye pencil</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Kajal Stick</a>
+                  </li>
+                  <li class="panel-list-item">
+                    <a href="#">Eye Palette's</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">
+                      <img
+                        src="images/palette.jpeg"
+                        alt="Eye Palette"
+                        width="250"
+                        height="119"
+                      />
+                    </a>
+                  </li>
+                </ul>
+
+                <ul class="dropdown-panel-list">
+                  <li class="menu-title">
+                    <a href="#">Face Makeup</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Foundation</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Concealer</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Tint</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Highlighter</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Face Powder</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">Contour Stick</a>
+                  </li>
+
+                  <li class="panel-list-item">
+                    <a href="#">
+                      <img
+                        src="images/foundation.jpeg"
+                        alt="mouse collection"
+                        width="250"
+                        height="119"
+                      />
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="menu-category">
+              <a href="#" class="menu-title">Skincare</a>
+
+              <ul class="dropdown-list">
+                <li class="dropdown-item">
+                  <a href="#">Primer</a>
+                </li>
+
+                <li class="dropdown-item">
+                  <a href="#">FaceMask</a>
+                </li>
+
+                <li class="dropdown-item">
+                  <a href="#">Makeup Remover</a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="menu-category">
+              <a href="#" class="menu-title">Perfume</a>
+
+              <ul class="dropdown-list">
+                <li class="dropdown-item">
+                  <a href="#">Clothes Perfume</a>
+                </li>
+
+                <li class="dropdown-item">
+                  <a href="#">Deodorant</a>
+                </li>
+
+                <li class="dropdown-item">
+                  <a href="#">Flower Fragrance</a>
+                </li>
+              </ul>
+            </li>
+            <li class="menu-category">
+              <a href="#" class="menu-title">Deals</a>
+
+              <ul class="dropdown-list">
+                <li class="dropdown-item">
+                  <a href="#">Regular Deal</a>
+                </li>
+
+                <li class="dropdown-item">
+                  <a href="#">Basic Deal</a>
+                </li>
+
+                <li class="dropdown-item">
+                  <a href="#">Bridal Deal</a>
+                </li>
+              </ul>
+            </li>
+            <li class="menu-category">
+              <a href="contact.php" class="menu-title">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="mobile-bottom-navigation">
+        <button class="action-btn" data-mobile-menu-open-btn>
+          <ion-icon name="menu-outline"></ion-icon>
+        </button>
+
+        <button class="action-btn">
+          <ion-icon name="bag-handle-outline"></ion-icon>
+
+          <span class="count">0</span>
+        </button>
+
+        <button class="action-btn">
+          <ion-icon name="home-outline"></ion-icon>
+        </button>
+
+        <button class="action-btn">
+          <ion-icon name="heart-outline"></ion-icon>
+
+          <span class="count">0</span>
+        </button>
+
+        <button class="action-btn" data-mobile-menu-open-btn>
+          <ion-icon name="grid-outline"></ion-icon>
+        </button>
+      </div>
+
+      <nav class="mobile-navigation-menu has-scrollbar" data-mobile-menu>
+        <div class="menu-top">
+          <h2 class="menu-title">Menu</h2>
+
+          <button class="menu-close-btn" data-mobile-menu-close-btn>
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </div>
+
+        <ul class="mobile-menu-category-list">
+          <li class="menu-category">
+            <a href="index.html" class="menu-title">Home</a>
+          </li>
+
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Categories</p>
+
+              <div>
+                <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+              </div>
+            </button>
+
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Skincare</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Lip's</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Eye Makeup</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Face Makeup</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Skincare</p>
+
+              <div>
+                <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+              </div>
+            </button>
+
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Primer</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Facemask</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Makeup Remover</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Perfume</p>
+
+              <div>
+                <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+              </div>
+            </button>
+
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Clothes Perfume</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Deodorant</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Flower Fragrance</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Deals</p>
+
+              <div>
+                <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+              </div>
+            </button>
+
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Regular Deal</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Basic Deal</a>
+              </li>
+
+              <li class="submenu-category">
+                <a href="#" class="submenu-title">Bridal Deal</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="menu-bottom">
+          <ul class="menu-category-list">
+            <li class="menu-category">
+              <button class="accordion-menu" data-accordion-btn>
+                <p class="menu-title">Language</p>
+
+                <ion-icon
+                  name="caret-back-outline"
+                  class="caret-back"
+                ></ion-icon>
+              </button>
+
+              <ul class="submenu-category-list" data-accordion>
+                <li class="submenu-category">
+                  <a href="#" class="submenu-title">English</a>
+                </li>
+
+                <li class="submenu-category">
+                  <a href="#" class="submenu-title">Espa&ntilde;ol</a>
+                </li>
+
+                <li class="submenu-category">
+                  <a href="#" class="submenu-title">Fren&ccedil;h</a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="menu-category">
+              <button class="accordion-menu" data-accordion-btn>
+                <p class="menu-title">Currency</p>
+                <ion-icon
+                  name="caret-back-outline"
+                  class="caret-back"
+                ></ion-icon>
+              </button>
+
+              <ul class="submenu-category-list" data-accordion>
+                <li class="submenu-category">
+                  <a href="#" class="submenu-title">USD &dollar;</a>
+                </li>
+
+                <li class="submenu-category">
+                  <a href="#" class="submenu-title">EUR &euro;</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <ul class="menu-social-container">
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-facebook"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-twitter"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-instagram"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-linkedin"></ion-icon>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <div class="container">
+      <div class="product-details">
+        <!-- Product Image Section -->
+        <div class="product-image">
+          <img src="images/perfume.jpeg" alt="Highlighter" />
+        </div>
+
+        <!-- Product Information Section -->
+        <div class="product-info">
+          <h1 class="product-title">Perfume</h1>
+          <p class="product-category">Perfume</p>
+          <p class="product-price">$49.00</p>
+          <p class="product-old-price">$60.00</p>
+          <p class="description">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magni ex,
+            aliquam nisi dolor ullam vero, reiciendis, laboriosam inventore non
+            rem consequuntur perferendis odit? Adipisci natus doloremque quae
+            odio rerum at maiores enim minus fuga soluta, doloribus est amet
+            veniam, hic consectetur sapiente veritatis voluptates rem illo
+            magni, eligendi ducimus. A?
+          </p>
+          <button class="add-to-cart" id="addToCartBtn">Add to Cart</button>
+          <p class="cart-message" id="cartMessage">
+            Item added to cart successfully!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const addToCartBtn = document.getElementById("addToCartBtn");
+      const cartMessage = document.getElementById("cartMessage");
+
+      addToCartBtn.addEventListener("click", () => {
+        // Simulate adding the item to the cart
+        cartMessage.style.display = "block";
+
+        // Hide the message after 2 seconds
+        setTimeout(() => {
+          cartMessage.style.display = "none";
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
